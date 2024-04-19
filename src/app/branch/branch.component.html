@@ -1,0 +1,16 @@
+<div *ngIf="branch">
+  <h1>{{ branch.name }}</h1>
+  <p>{{ branch.description }}</p>
+
+  <div *ngFor="let leader of branch.leaders">
+    <a [routerLink]="['/leader', leader.id]">
+      <img [src]="leader.image" />
+    </a>
+    <div *ngIf="leader.showWorkers">
+      <ul>
+        <li *ngFor="let worker of leader.workers">
+          {{ worker.name }}
+        </li>
+      </ul>
+    </div>
+  </div>

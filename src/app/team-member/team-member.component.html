@@ -1,0 +1,10 @@
+<div *ngFor="let branch of branches">
+  <h1>{{ branch.name }}</h1>
+
+  <div *ngFor="let member of branch.members">
+    <h2>{{ member.name }}</h2>
+    <p>{{ member.title }}</p>
+    <img [src]="member.photoUrl" alt="{{ member.name }}">
+    <p>{{ member.bio }}</p>
+  </div>
+</div>
