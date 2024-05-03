@@ -1,7 +1,5 @@
-<div class="team-page">
-  <app-team-page></app-team-page>
-  <a [routerLink]="['/branch', 'digitale-leveranser']">Go to digitale leveranser</a>
-  <a [routerLink]="['/branch', 'branch2']">Go to branch2</a>
-  <a [routerLink]="['/branch', 'branch3']">Go to branch3</a>
+<div *ngFor="let branch of branchService['branches']">
+  <a [routerLink]="['/team', branch.id]">{{ branch.name }}</a>
 </div>
-<router-outlet />
+
+<router-outlet></router-outlet>

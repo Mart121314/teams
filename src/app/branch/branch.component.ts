@@ -1,8 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { BranchService } from './branch.service';
-import { NgFor, NgIf } from '@angular/common';
-
+import { NgIf, NgFor } from '@angular/common';
+import { TeamService } from '../team-member/team.service';
+import { TeamPageComponent } from '../team-member/team-member.components';
 @Component({
   selector: 'app-branch',
   standalone: true,
@@ -10,7 +11,11 @@ import { NgFor, NgIf } from '@angular/common';
   imports: [ 
     RouterModule,
     NgIf,
-    NgFor],
+    NgFor,
+    TeamService,
+    TeamPageComponent,
+    TeamService
+    ],
   styleUrls: ['./branch.component.css']
 })
 export class BranchComponent implements OnInit {
@@ -20,20 +25,29 @@ export class BranchComponent implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private branchService: BranchService,
+    private teamService: TeamService
+    
   ) {}
 
   ngOnInit() {
     this.route.params.subscribe(params => {
       const branchId = params['branchId'];
-      this.branch = this.branchService.getBranch(branchId);
+      this.branch = this.branchService.getBranchById(branchId);
     });
   }
 
   onPicutreClick(branchId: string){
-    this.router.navigate(['/branch', branchId]);
+    this.router.navigate(['/team', branchId]);
+  }
+  onTeamClick(team: any) {
+    this.teamService.setSelectedTeam(team);
+    this.router.navigate(['/team', team.name]);
   }
 
   toggleWorkers(leader: any) {
     leader.showWorkers = !leader.showWorkers;
+  }
+  ngOnDestroy(){
+    this.branch = null;
   }
 }

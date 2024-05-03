@@ -1,9 +1,11 @@
-import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA, Component } from '@angular/core';
 import { RouterOutlet, RouterModule } from '@angular/router';
 import { CommonModule, NgIf, NgFor } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { TeamMemberComponent } from './team-member/team-member.component';
-import { TeamPageComponent } from './team-member/team-page.components';
+import { TeamPageComponent } from './team-member/team-member.components';
+import { BranchService } from './branch/branch.service';
+import { Router } from '@angular/router';
+
 
 
 @Component({
@@ -15,18 +17,24 @@ import { TeamPageComponent } from './team-member/team-page.components';
     FormsModule,
     NgIf,
     NgFor,
-    TeamMemberComponent,
     RouterModule,
-    TeamPageComponent,
-],
+    
+   
+  ],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  styleUrl: './app.component.css',
+  schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class AppComponent {
+constructor(
+  private router: Router,
+  public branchService: BranchService
+
+) {}
+  
 [x: string]: any;
   title = 'teams';
 }
 
-schemas: [CUSTOM_ELEMENTS_SCHEMA]
 
 export { TeamPageComponent };
