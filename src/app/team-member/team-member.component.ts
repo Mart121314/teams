@@ -11,7 +11,6 @@ import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
   imports: [
     CommonModule,
     RouterModule,
-
   ],
   templateUrl: './team-member.component.html',
   styleUrls: ['./team-member.component.css'],
@@ -20,7 +19,7 @@ import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 export class TeamPageComponent implements OnInit {
 
   teams: any;
-  members: any[] | undefined;
+  members: {teamid: string}[] | undefined;
   teamid: any[] | undefined;
   constructor(
     private route: ActivatedRoute,

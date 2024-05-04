@@ -4,6 +4,7 @@ import { BranchService } from './branch.service';
 import { NgIf, NgFor } from '@angular/common';
 import { TeamService } from '../team-member/team.service';
 import { TeamPageComponent } from '../team-member/team-member.component';
+
 @Component({
   selector: 'app-branch',
   standalone: true,
@@ -12,9 +13,7 @@ import { TeamPageComponent } from '../team-member/team-member.component';
     RouterModule,
     NgIf,
     NgFor,
-    TeamService,
     TeamPageComponent,
-    TeamService
     ],
   styleUrls: ['./branch.component.css']
 })
