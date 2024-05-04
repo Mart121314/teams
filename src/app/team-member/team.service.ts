@@ -1,42 +1,23 @@
-// team.service.ts
-import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
-import { Injectable, Component } from '@angular/core';
-import { CommonModule, NgFor, NgIf } from '@angular/common';
-import { RouterModule, ActivatedRoute } from '@angular/router';
+import { Injectable } from '@angular/core';
+import {  ActivatedRoute } from '@angular/router';
 import { BranchService } from '../branch/branch.service';
 
-@Component({
-  selector: 'app-team-member',
-  standalone: true,
-  imports: [
-    CommonModule, 
-    NgFor,
-    NgIf,
-    RouterModule,
-   
-  ],
-  templateUrl: './team-member.component.html',
-  styleUrl: './team-member.component.css',
-  schemas: [CUSTOM_ELEMENTS_SCHEMA]
-})
+
 
 @Injectable({
   providedIn: 'root',
 
 })
 
-
-
 export class TeamService {
-  
   selectedTeam: any;
   Team: any;
-
+  members: any[] | undefined;
+  teamid: any[] | undefined;
   constructor(
-    private route: ActivatedRoute,
-    private branchService: BranchService    
+    public route: ActivatedRoute,
+    public branchService: BranchService    
   ) {
-  
   }
       teams = [
         { 
@@ -46,27 +27,37 @@ export class TeamService {
           { name: 'Arne Marius Hallum',
             title: 'Team-eier', 
             photoUrl: 'assets/stockphoto.jpg',
-            bio: '...'},
+            bio: '...',
+          teamid: 1},
+
           { name: 'Soffi Westin',
             title: '...',
             photoUrl: '...',
-            bio: '...'},
+            bio: '...',
+          teamid: 1},
+
             { name: 'Asbjørn Rike',
             title: '...',
             photoUrl: '...',
-            bio: '...'},
+            bio: '...',
+          teamid: 1},
+
             { name: 'Thor Sverre Gabrielsen',
             title: '...',
             photoUrl: '...',
-            bio: '...'},
+            bio: '...',
+          teamid: 1},
+
             { name: 'Jakob Söderberg ',
             title: '...',
             photoUrl: '...',
-            bio: '...'},
+            bio: '...',
+          teamid: 1},
             { name: 'Finn Sverre Lislevand',
             title: '...',
             photoUrl: '...',
-            bio: '...'},
+            bio: '...',
+          teamid: 1},
             
         ]
        },  
@@ -104,18 +95,49 @@ export class TeamService {
           id: '3',
           name: 'AI', 
           members: [
-            { name: 'Eve',
-              title: 'Manager', 
+            { name: 'Kristin',
+              title: 'teamleder', 
               photoUrl: '...',
               bio: '...'},
-            { name: 'Frank',
+            { name: 'Julie',
               title: 'Assistant Manager',
               photoUrl: '...',
-              bio: '...'}
-          ]
+              bio: '...'},
+          ],
+          
+          
         },
-       
-      ];
+        { 
+          id: '4',
+          name: 'DevEx', 
+          members: [
+            { name: 'Tor Magne Lindeberg, TIS',
+              title: 'Leder', 
+              photoUrl: '...',
+              bio: '...'},
+            { name: 'Håkon Klausen',
+              title: 'Teamleder',
+              photoUrl: '...',
+              bio: '...'},
+              { name: 'Kay-Åge Lian',
+              title: 'Nettverk og Sikkerhet, MacOS',
+              bio: '...',
+              photoUrl: '...'},
+              { name: 'Lisabeth Rasmussen Solheim',
+              title: 'Identitet',
+              bio: '...',
+              photoUrl: '...'},
+              { name: 'Jonny Hjortland ',
+              title: 'Arkitektur og Sikkerhet',
+              bio: '...',
+              photoUrl: '...'},
+              { name: 'Trond Forgaard ',
+              title: 'Nettverksarkitekt sikkerhet og automasjon',
+
+              }
+          ]
+      }
+    ];
 
       loadTeam() {
         const branchId = this.route.snapshot.paramMap.get('branchId');
@@ -127,22 +149,26 @@ export class TeamService {
         return this.teams;
       }
     
-      getTeam(branchId: string) {
-        return this.teams.find((team) => team.id === branchId);
+      getTeam(id: string) {
+        return this.teams.find(team => team && team.id === id);
       }
-    
+      getMembersByTeamId(teamId: string) {
+        if (this.members) {
+          return this.members.filter(member => member && member.teamId === teamId);
+        } else {
+          return [];
+        }
+      }
+
       setSelectedTeam(team: Team) {
         this.selectedTeam = team;
       }
     }
-      interface Team {
-        id: string;
-        name: string;
-        members: any[];
-        title: string;
-        photoUrl: string;
-        bio: string;
-      
-      }
+    interface Team {
+      id: string;
+      name: string;
+      teamid: string;
+  
+    }
    
 

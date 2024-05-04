@@ -1,5 +1,6 @@
 <div *ngFor="let branch of branchService['branches']">
   <a [routerLink]="['/team', branch.id]">{{ branch.name }}</a>
+  <a [routerLink]="['/branch', branch.id]">Go to branch</a>
 </div>
 
 <router-outlet></router-outlet>

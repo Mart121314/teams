@@ -1,14 +1,14 @@
 import { RouterModule, Routes } from '@angular/router';
 import { BranchComponent } from './branch/branch.component';
 import { NgModule } from '@angular/core';
-import { AppComponent, TeamPageComponent } from './app.component';
+import { AppComponent } from './app.component'
+import { TeamPageComponent } from './team-member/team-member.component';
 
 
 export const routes: Routes = [
-  { path: '', component: AppComponent},
   { path: 'branch/:id', component: BranchComponent },
-  { path: 'team/:teamName', component: TeamPageComponent }
-
+  { path: 'team/:teamName', component: TeamPageComponent },
+  
 ];
 
   @NgModule({

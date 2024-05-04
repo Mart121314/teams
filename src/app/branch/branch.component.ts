@@ -3,7 +3,7 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { BranchService } from './branch.service';
 import { NgIf, NgFor } from '@angular/common';
 import { TeamService } from '../team-member/team.service';
-import { TeamPageComponent } from '../team-member/team-member.components';
+import { TeamPageComponent } from '../team-member/team-member.component';
 @Component({
   selector: 'app-branch',
   standalone: true,
@@ -31,8 +31,8 @@ export class BranchComponent implements OnInit {
 
   ngOnInit() {
     this.route.params.subscribe(params => {
-      const branchId = params['branchId'];
-      this.branch = this.branchService.getBranchById(branchId);
+      const id = this.route.snapshot.paramMap.get('id');
+      this.branch = this.branchService.getBranchById(id as any) ;
     });
   }
 
