@@ -4,7 +4,7 @@
     <li *ngFor="let member of team.members">
       <h3>{{ member.name }}</h3>
       <p>{{ member.title }}</p>
-      <img [src]="member.photoUrl" [routerLink]="['/team', member.teamId]" />
+      <img [src]="member.photoUrl" [routerLink]="['/team', member.teamid]" />
       <p>{{ member.bio }}</p>
     </li>
   </ul>

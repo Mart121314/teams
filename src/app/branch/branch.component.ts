@@ -29,7 +29,7 @@ export class BranchComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.route.params.subscribe(params => {
+    this.route.params.subscribe(_params => {
       const id = this.route.snapshot.paramMap.get('id');
       this.branch = this.branchService.getBranchById(id as any) ;
     });

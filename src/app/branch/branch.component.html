@@ -8,12 +8,10 @@
         <li *ngFor="let team of branch.teams">
           <a [routerLink]="['/team', team.name]">{{ team.name }}</a>
           <button (click)="onTeamClick(team)">Click me</button>
-
           <ul>
             <li>Id: {{ team.id }}</li>
             <li>Location: {{ team.location }}</li>
             <li>Branch: {{ team.branch.name }}</li>
-
       </ul>
     </li>
   <div>

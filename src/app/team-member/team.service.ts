@@ -152,9 +152,9 @@ export class TeamService {
       getTeam(id: string) {
         return this.teams.find(team => team && team.id === id);
       }
-      getMembersByTeamId(teamId: string) {
+      getMembersByTeamId(teamid: string) {
         if (this.members) {
-          return this.members.filter(member => member && member.teamId === teamId);
+          return this.members.filter(member => member && member.teamId === teamid);
         } else {
           return [];
         }
