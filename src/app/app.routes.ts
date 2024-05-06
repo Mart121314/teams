@@ -6,8 +6,10 @@ import { TeamPageComponent } from './team-member/team-member.component';
 
 
 export const routes: Routes = [
+  {path: ' ', component: AppComponent},
+  { path: 'team/:id', component: TeamPageComponent },
   { path: 'branch/:id', component: BranchComponent },
-  { path: 'team/:teamName', component: TeamPageComponent },
+  { path: '', redirectTo: 'team/1', pathMatch: 'full' }
   
 ];
 

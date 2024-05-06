@@ -1,9 +1,13 @@
 
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, RouterModule, Router } from '@angular/router';
-import { TeamService } from './team.service';
+import { TeamService} from './team.service';
 import { CommonModule } from '@angular/common';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { Team } from './team.service';
+import { Member } from './team.service';
+
+
 
 @Component({
   selector: 'app-team-page',
@@ -17,20 +21,25 @@ import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class TeamPageComponent implements OnInit {
-
-  teams: any;
-  members: {teamid: string}[] | undefined;
+  name : string | undefined;
+  team: any;
+  teams: Team[] = [];
+  members: { name: string; title: string; photoUrl: string; bio: string; teamid?: string; }[] | undefined;
   teamid: any[] | undefined;
   constructor(
     private route: ActivatedRoute,
     private teamService: TeamService
   ) { }
 
-  ngOnInit(){
+  ngOnInit() {
+    this.route.paramMap.subscribe((params =>{
     const id = this.route.snapshot.paramMap.get('id');
+    if(id !== null){
+      
     this.teams = this.teamService.getTeams();
-    const team = this.teams.find((team: any) => team.id === id);
-    this.members = team ? this.teamService.getMembersByTeamId(team.id) : [];
+    this.team = this.teams.find((team: any) => team.id === id);
+    this.members = this.team ? this.team.members : [];
+    }
+    }));
   }
-
 }

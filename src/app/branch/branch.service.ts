@@ -1,5 +1,9 @@
 // branch.service.ts
 import { Injectable } from '@angular/core';
+export interface Branches {
+  id: any;
+  name: string;
+}
 
 @Injectable({
   providedIn: 'root'
@@ -28,8 +32,4 @@ export class BranchService {
  getBranchById(id: number){
   return this.branches.find(branch => branch.id === id);
  }
-}
-interface Branches {
-  id: any;
-  name: string;
 }

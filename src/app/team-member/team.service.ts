@@ -2,6 +2,24 @@ import { Injectable } from '@angular/core';
 import {  ActivatedRoute } from '@angular/router';
 import { BranchService } from '../branch/branch.service';
 
+ export interface Team {
+  id: string;
+  name: string;
+  members: {
+    name: string;
+    title: string;
+    photoUrl: string;
+    bio: string;
+    teamid?: string;
+  }[];
+}
+export interface Member {
+  name: string;
+  title: string;
+  photoUrl: string;
+  bio: string;
+  teamid?: string;
+}
 
 
 @Injectable({
@@ -9,11 +27,17 @@ import { BranchService } from '../branch/branch.service';
 
 })
 
+
 export class TeamService {
-  selectedTeam: any;
-  Team: any;
-  members: any[] | undefined;
-  teamid: any[] | undefined;
+  getTeamById(id: number): any {
+    throw new Error('Method not implemented.');
+  }
+  selectedTeam!: Team | { id: string; name: string; teamid: string;};
+  Team!: Team[] | [];
+  members: { name: string; teamid: string; } | undefined
+  teamid: string | undefined;
+  name: any;
+
   constructor(
     public route: ActivatedRoute,
     public branchService: BranchService    
@@ -24,40 +48,42 @@ export class TeamService {
         id: '1',
         name: 'Digitale leveranser', 
         members: [
+          
           { name: 'Arne Marius Hallum',
             title: 'Team-eier', 
-            photoUrl: 'assets/stockphoto.jpg',
+            photoUrl: 'assets/Arne_Marius_Hallum_profileimg.jpg',
             bio: '...',
-          teamid: 1},
+          teamid: 'team1'},
 
           { name: 'Soffi Westin',
-            title: '...',
-            photoUrl: '...',
+            title: 'Teammedlem',
+            photoUrl: 'assets/Soffi_Westin_profileimg.jpg',
             bio: '...',
-          teamid: 1},
+          teamid: 'team1'},
 
             { name: 'Asbjørn Rike',
-            title: '...',
-            photoUrl: '...',
+            title: 'Teammedlem',
+            photoUrl: 'assets/Asbjorn_Rike_profileimg.jpg',
             bio: '...',
-          teamid: 1},
+          teamid: 'team1'},
 
             { name: 'Thor Sverre Gabrielsen',
-            title: '...',
+            title: 'Teammedlem',
             photoUrl: '...',
             bio: '...',
-          teamid: 1},
+          teamid: 'team1'},
 
             { name: 'Jakob Söderberg ',
-            title: '...',
-            photoUrl: '...',
+            title: 'Teammedlem',
+            photoUrl: 'assets/Jakob_Soderberge_profileimg.jpg',
             bio: '...',
-          teamid: 1},
+          teamid: 'team1'},
+
             { name: 'Finn Sverre Lislevand',
-            title: '...',
-            photoUrl: '...',
+            title: 'Teammedlem',
+            photoUrl: 'assets/Finn_Sverre_profileimg.jpg',
             bio: '...',
-          teamid: 1},
+          teamid: 'team1'},
             
         ]
        },  
@@ -67,28 +93,39 @@ export class TeamService {
           members: [
             { name: 'Tor Magne Lindeberg, TIS',
               title: 'Leder', 
-              photoUrl: '...',
-              bio: '...'},
+              photoUrl: 'assets/Tor_Magne_Lindeberg_profileimg.jpg',
+              bio: '...',
+              teamid: 'team2'},
+
             { name: 'Håkon Klausen',
-              title: 'Teamleder',
-              photoUrl: '...',
-              bio: '...'},
-              { name: 'Kay-Åge Lian',
+              title: 'Teammedlem',
+              photoUrl: 'assets/Haakon_Klausen_profileimg.jpg',
+              bio: '...',
+              teamid: 'team2'},
+
+              { name: 'Kay Åge Lian',
               title: 'Nettverk og Sikkerhet, MacOS',
               bio: '...',
-              photoUrl: '...'},
+              photoUrl: 'assets/Kay_Aage_Lian_profileimg.jpg',
+              teamid: 'team2'},
+
               { name: 'Lisabeth Rasmussen Solheim',
               title: 'Identitet',
               bio: '...',
-              photoUrl: '...'},
+              photoUrl: 'assets/Lisabeth_Rasmussen_Solheim_profileimg.jpg',
+              teamid: 'team2'},
+
               { name: 'Jonny Hjortland ',
               title: 'Arkitektur og Sikkerhet',
               bio: '...',
-              photoUrl: '...'},
+              photoUrl: 'assets/Jonny_Hjortland_profileimg.jpg',
+              teamid: 'team2'},
+
               { name: 'Trond Forgaard ',
               title: 'Nettverksarkitekt sikkerhet og automasjon',
-
-              }
+              bio: '...',
+              photoUrl: 'assets/Trond_Forgaard_profileimg.jpg',
+              teamid: 'team2'}
           ]
         },
         { 
@@ -98,11 +135,14 @@ export class TeamService {
             { name: 'Kristin',
               title: 'teamleder', 
               photoUrl: '...',
-              bio: '...'},
+              bio: '...',
+              teamid: 'team3'},
             { name: 'Julie',
               title: 'Assistant Manager',
               photoUrl: '...',
-              bio: '...'},
+              bio: '...',
+              teamid: 'team3'
+              },
           ],
           
           
@@ -111,64 +151,43 @@ export class TeamService {
           id: '4',
           name: 'DevEx', 
           members: [
-            { name: 'Tor Magne Lindeberg, TIS',
+            { name: 'Arne Marius Hallum ',
               title: 'Leder', 
-              photoUrl: '...',
-              bio: '...'},
-            { name: 'Håkon Klausen',
-              title: 'Teamleder',
-              photoUrl: '...',
-              bio: '...'},
-              { name: 'Kay-Åge Lian',
-              title: 'Nettverk og Sikkerhet, MacOS',
+              photoUrl: 'assets/Arne_Marius_Hallum_profileimg.jpg',
               bio: '...',
-              photoUrl: '...'},
-              { name: 'Lisabeth Rasmussen Solheim',
-              title: 'Identitet',
-              bio: '...',
-              photoUrl: '...'},
-              { name: 'Jonny Hjortland ',
-              title: 'Arkitektur og Sikkerhet',
-              bio: '...',
-              photoUrl: '...'},
-              { name: 'Trond Forgaard ',
-              title: 'Nettverksarkitekt sikkerhet og automasjon',
+              teamid: 'team4'},
 
-              }
+            { name: 'Sondre Bjellås',
+              title: 'Teammedlem',
+              photoUrl: 'assets/Sondre_Bjellaas_profileimg.jpg',
+              bio: '...',
+              teamid: 'team4'},
+
+              { name: 'Dag Efjestad',
+              title: 'Teammedlem',
+              bio: '...',
+              photoUrl: 'assets/Dag_Efjestad_profileimg.jpg',
+              teamid: 'team4'},
+
+ 
           ]
       }
     ];
 
-      loadTeam() {
-        const branchId = this.route.snapshot.paramMap.get('branchId');
-        const branch = branchId ? this.branchService.getBranchById(Number(branchId)) : null;
-        this.Team = this.getTeam(branchId?.toString() ?? ''); 
-      }
 
       getTeams() {
         return this.teams;
       }
     
-      getTeam(id: string) {
+      getTeam(id: string): Team | undefined {
         return this.teams.find(team => team && team.id === id);
       }
-      getMembersByTeamId(teamid: string) {
-        if (this.members) {
-          return this.members.filter(member => member && member.teamId === teamid);
-        } else {
-          return [];
-        }
+      getMembersByTeamId(teamId: string): Member[] {
+        const team = this.teams.find(team => team && team.id === teamId);
+        return team ? team.members : [];
       }
 
-      setSelectedTeam(team: Team) {
+      setSelectedTeam(team: Team): void {
         this.selectedTeam = team;
       }
     }
-    interface Team {
-      id: string;
-      name: string;
-      teamid: string;
-  
-    }
-   
-
