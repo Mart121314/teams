@@ -8,7 +8,6 @@ import { Router } from '@angular/router';
 import { TeamService } from './team-member/team.service';
 
 
-
 @Component({
   selector: 'app-root',
   standalone: true,

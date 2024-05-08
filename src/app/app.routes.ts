@@ -3,14 +3,15 @@ import { BranchComponent } from './branch/branch.component';
 import { NgModule } from '@angular/core';
 import { AppComponent } from './app.component'
 import { TeamPageComponent } from './team-member/team-member.component';
+import { MemberDetailsComponent } from './member-details/member-details.component';
 
 
 export const routes: Routes = [
-  {path: ' ', component: AppComponent},
+  { path: '', component: AppComponent },
   { path: 'team/:id', component: TeamPageComponent },
   { path: 'branch/:id', component: BranchComponent },
-  { path: '', redirectTo: 'team/1', pathMatch: 'full' }
-  
+  { path: 'team/:teamId/member/:memberName', component: MemberDetailsComponent },
+  { path: '**', redirectTo: '/', pathMatch: 'full' } // fallback route
 ];
 
   @NgModule({

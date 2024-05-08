@@ -30,6 +30,6 @@ export class BranchService {
  }
 
  getBranchById(id: number){
-  return this.branches.find(branch => branch.id === id);
+  return this.branches.find(branch => branch.id == id);
  }
 }

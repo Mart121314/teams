@@ -22,5 +22,8 @@
   
   /* Change the color of links on hover */
   .navbar li a:hover {
-    background-color: #111;
+    background-color: #1d0f0f;
+  }
+  .navbar li a.active {
+    background-color: #071fa9;
   }

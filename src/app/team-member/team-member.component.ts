@@ -1,13 +1,11 @@
 
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { ActivatedRoute, RouterModule, Router } from '@angular/router';
-import { TeamService} from './team.service';
-import { CommonModule } from '@angular/common';
-import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { TeamService } from './team.service';
+import { CommonModule, Location } from '@angular/common';
 import { Team } from './team.service';
-import { Member } from './team.service';
-
-
+import { Bio } from './team.service';
+import { Member } from './team.service'; 
 
 @Component({
   selector: 'app-team-page',
@@ -28,18 +26,23 @@ export class TeamPageComponent implements OnInit {
   teamid: any[] | undefined;
   constructor(
     private route: ActivatedRoute,
-    private teamService: TeamService
+    private teamService: TeamService,
+    private router: Router,
+    private location: Location
+
   ) { }
 
   ngOnInit() {
     this.route.paramMap.subscribe((params =>{
-    const id = this.route.snapshot.paramMap.get('id');
+    const id = params.get('id');
     if(id !== null){
-      
     this.teams = this.teamService.getTeams();
     this.team = this.teams.find((team: any) => team.id === id);
     this.members = this.team ? this.team.members : [];
     }
     }));
+  }
+  goBack() {
+    this.location.back();
   }
 }

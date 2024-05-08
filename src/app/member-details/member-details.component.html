@@ -1,0 +1,13 @@
+<button class="back-button" (click)="goBack()">Back</button>
+
+<div class="member-container">
+    <h2 class="member-name">{{ member?.name }}</h2>
+    <div class="member-title">{{ member?.title }}</div>
+    <img class="member-photo" [src]="member?.photoUrl" alt="{{member?.name}}'s photo" />
+    <div class="name-container">
+        
+    </div>
+
+    <p class="member-bio">{{member?.bio?.column1}}</p>
+    <p class="member-bio">{{member?.bio?.column2}}</p>
+  </div>

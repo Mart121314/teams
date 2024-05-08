@@ -1,7 +1,7 @@
 <nav>
   <ul class="navbar">
     <li *ngFor="let team of teamService['teams']">
-      <a [routerLink]="['/team', team.id]">{{ team.name }}</a>
+      <a [routerLink]="['/team', team.id]" routerLinkActive="active">{{ team.name }}</a>
     </li>
   </ul>
 </nav>

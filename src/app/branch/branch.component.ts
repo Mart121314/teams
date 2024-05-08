@@ -4,6 +4,7 @@ import { BranchService } from './branch.service';
 import { NgIf, NgFor } from '@angular/common';
 import { TeamService } from '../team-member/team.service';
 import { TeamPageComponent } from '../team-member/team-member.component';
+import { Location } from '@angular/common';
 
 @Component({
   selector: 'app-branch',
@@ -24,7 +25,8 @@ export class BranchComponent implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private branchService: BranchService,
-    private teamService: TeamService
+    private teamService: TeamService,
+    private location: Location
     
   ) {}
 
@@ -48,5 +50,8 @@ export class BranchComponent implements OnInit {
   }
   ngOnDestroy(){
     this.branch = null;
+  }
+  goBack() {
+    this.location.back();
   }
 }
