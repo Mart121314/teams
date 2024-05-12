@@ -4,10 +4,11 @@ import { NgModule } from '@angular/core';
 import { AppComponent } from './app.component'
 import { TeamPageComponent } from './team-member/team-member.component';
 import { MemberDetailsComponent } from './member-details/member-details.component';
+import { HomeComponent } from './home/home.component';
 
 
 export const routes: Routes = [
-  { path: '', component: AppComponent },
+  { path: '', component: HomeComponent },
   { path: 'team/:id', component: TeamPageComponent },
   { path: 'branch/:id', component: BranchComponent },
   { path: 'team/:teamId/member/:memberName', component: MemberDetailsComponent },

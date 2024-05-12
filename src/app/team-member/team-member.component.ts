@@ -19,26 +19,42 @@ import { Member } from './team.service';
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class TeamPageComponent implements OnInit {
+  searchTerm: string = " ";
+  filteredMembers: Member[] = [];
   name : string | undefined;
   team: any;
   teams: Team[] = [];
-  members: { name: string; title: string; photoUrl: string; bio: string; teamid?: string; }[] | undefined;
+  members: Member[] = [];
   teamid: any[] | undefined;
   constructor(
+   
     private route: ActivatedRoute,
     private teamService: TeamService,
     private router: Router,
-    private location: Location
+    private location: Location,
+    
+  ) { 
+    this.filteredMembers = this.members;
+  }
 
-  ) { }
+  ngOnChanges(){
+    this.filteredMembers = this.members.filter(member=>
+      member.name.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+      member.title.toLowerCase().includes(this.searchTerm.toLowerCase())
+    )
+  }
+
+ 
 
   ngOnInit() {
     this.route.paramMap.subscribe((params =>{
     const id = params.get('id');
     if(id !== null){
     this.teams = this.teamService.getTeams();
+    this.teamService.sortTeamsbyTitle()
     this.team = this.teams.find((team: any) => team.id === id);
     this.members = this.team ? this.team.members : [];
+    console.log(this.members);
     }
     }));
   }

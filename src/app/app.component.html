@@ -1,9 +1,19 @@
 <nav>
   <ul class="navbar">
+    <form (submit)="search($event)">
+      <input [(ngModel)]="searchTerm" name="searchTerm" (focus)="updateSuggestions()" (input)="updateSuggestions()" placeholder="Search">
+      <div *ngIf="suggestions.length > 0" class="suggestions">
+        <div *ngFor="let team of team">
+          <div *ngFor="let member of team.members">
+          <a [routerLink]="['/team', team.id, 'member', member.name]">{{ member.name}}</a>
+        </div>
+      </div>
+      </div>
+    </form>
     <li *ngFor="let team of teamService['teams']">
       <a [routerLink]="['/team', team.id]" routerLinkActive="active">{{ team.name }}</a>
     </li>
   </ul>
 </nav>
 
-<router-outlet></router-outlet>
+<router-outlet (activate)="onActivate($event)" (deactivate)="onDeactivate($event)"></router-outlet>

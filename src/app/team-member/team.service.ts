@@ -33,7 +33,7 @@ export class TeamService {
 
   selectedTeam!: Team | { id: string; name: string; teamid: string;};
   Team!: Team[] | [];
-  members: { name: string; teamid: string; } | undefined
+  members: { name: string; title: string; photoUrl: string; bio: string; teamid?: string; }[] = [];
   teamid: string | undefined;
   name: any;
   title: number | undefined;
@@ -115,6 +115,50 @@ export class TeamService {
              },
           teamid: 'team1',
           id: 6},
+
+          { name: 'Finn Sverre Lislevand',
+          title: 'Teammedlem',
+          photoUrl: 'assets/Finn_Sverre_profileimg.jpg',
+          bio:{
+            column1: 'Principal Engineer',
+            column2: 'Kvalifikasjoner og fagkunnskaper: Angular, .Net, Visual Studio, Typescript',
+
+           },
+        teamid: 'team1',
+        id: 6},
+
+        { name: 'Finn Sverre Lislevand',
+        title: 'Teammedlem',
+        photoUrl: 'assets/Finn_Sverre_profileimg.jpg',
+        bio:{
+          column1: 'Principal Engineer',
+          column2: 'Kvalifikasjoner og fagkunnskaper: Angular, .Net, Visual Studio, Typescript',
+
+         },
+      teamid: 'team1',
+      id: 6},
+
+      { name: 'Finn Sverre Lislevand',
+      title: 'Teammedlem',
+      photoUrl: 'assets/Finn_Sverre_profileimg.jpg',
+      bio:{
+        column1: 'Principal Engineer',
+        column2: 'Kvalifikasjoner og fagkunnskaper: Angular, .Net, Visual Studio, Typescript',
+
+       },
+    teamid: 'team1',
+    id: 6},
+
+    { name: 'Finn Sverre Lislevand',
+    title: 'Teammedlem',
+    photoUrl: 'assets/Finn_Sverre_profileimg.jpg',
+    bio:{
+      column1: 'Principal Engineer',
+      column2: 'Kvalifikasjoner og fagkunnskaper: Angular, .Net, Visual Studio, Typescript',
+
+     },
+  teamid: 'team1',
+  id: 6},
             
         ]
        },  
@@ -123,7 +167,7 @@ export class TeamService {
           name: 'Infrastruktur og Identitet', 
           members: [
             { name: 'Tor Magne Lindeberg, TIS',
-              title: 'Team-Eier', 
+              title: 'Team-eier', 
               photoUrl: 'assets/Tor_Magne_Lindeberg_profileimg.jpg',
               bio:{
                 column1: 'Principal Engineer',
@@ -145,7 +189,7 @@ export class TeamService {
               id: 2},
 
               { name: 'Kay Åge Lian',
-              title: 'Nettverk og Sikkerhet, MacOS',
+              title: 'Teammedlem',
               bio:{
                 column1: 'Principal Engineer',
                 column2: 'Kvalifikasjoner og fagkunnskaper: Angular, .Net, Visual Studio, Typescript',
@@ -156,7 +200,7 @@ export class TeamService {
               id: 3},
 
               { name: 'Lisabeth Rasmussen Solheim',
-              title: 'Identitet',
+              title: 'Teammedlem',
               bio:{
                 column1: 'Principal Engineer',
                 column2: 'Kvalifikasjoner og fagkunnskaper: Angular, .Net, Visual Studio, Typescript',
@@ -167,7 +211,7 @@ export class TeamService {
               id: 4},
 
               { name: 'Jonny Hjortland ',
-              title: 'Arkitektur og Sikkerhet',
+              title: 'Teammedlem',
               bio:{
                 column1: 'Principal Engineer',
                 column2: 'Kvalifikasjoner og fagkunnskaper: Angular, .Net, Visual Studio, Typescript',
@@ -178,7 +222,7 @@ export class TeamService {
               id: 5},
 
               { name: 'Trond Forgaard ',
-              title: 'Nettverksarkitekt sikkerhet og automasjon',
+              title: 'Teammedlem',
               bio:{
                 column1: 'Principal Engineer',
                 column2: 'Kvalifikasjoner og fagkunnskaper: Angular, .Net, Visual Studio, Typescript',
@@ -194,7 +238,7 @@ export class TeamService {
           name: 'AI', 
           members: [
             { name: 'Kristin',
-              title: 'teamleder', 
+              title: 'Team-eier', 
               photoUrl: '...',
               bio:{
                 column1: 'Principal Engineer',
@@ -203,8 +247,10 @@ export class TeamService {
                },
               teamid: 'team3',
               id: 1},
+
+
             { name: 'Julie',
-              title: 'Assistant Manager',
+              title: 'Teammedlem',
               photoUrl: '...',
               bio:{
                 column1: 'Principal Engineer',
@@ -287,16 +333,17 @@ export class TeamService {
         return team ? team.members.find(member => member && member.name === memberName) : undefined;
       }
     
-      sortTeamsbyTitle(){
-        this.teams.forEach(team =>{
-          team.members.sort((a, b) =>{
-            if(a.title === 'Team-Eier') return -1;
-            if(b.title === 'Teammedlem') return 1;
-            console.log(a.title);
-            console.log(b.title);
-                return 0;
-          
-            })
+      sortTeamsbyTitle() {
+        this.teams.forEach(team => {
+          team.members.sort((a, b) => {
+            if (a.title === 'Team-Eier' && b.title === 'Teammedlem') {
+              return -1;
+            }
+            if (a.title === 'Teammedlem' && b.title === 'Team-Eier') {
+              return 1;
+            }
+            return 0;
+          })
         })
       }
       getMemberByTitleId(title: string | number){

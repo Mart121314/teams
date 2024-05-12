@@ -2,16 +2,33 @@
 
 <div *ngIf="team">
   <h2>{{ team.name }}</h2>
-  <ul>
-    <li *ngFor="let member of team.members">
-      <a [routerLink]="['/team', team.id, 'member', member.name]">
-        <h3>{{ member.name }}</h3>
-        <img [src]="member.photoUrl" alt="{{member.name}}'s photo" />
-      </a>
-      <p>{{ member.title }}</p>
-      <p>{{member?.bio?.column1}}</p>
-      <p>{{member?.bio?.column2}}</p>
-    </li>
-  </ul>
-</div>
+  <!-- Display "Team-eier" members -->
+  <div class="team-eier">
+    <ng-container *ngFor="let member of team.members">
+      <li *ngIf="member.title === 'Team-eier'">
+        <a [routerLink]="['/team', team.id, 'member', member.name]">
+          <h3>{{ member.name }}</h3>
+          <img [src]="member.photoUrl" alt="{{member.name}}'s photo" />
+        </a>
+        <p>{{ member.title }}</p>
+        <p>{{member?.bio?.column1}}</p>
+        <p>{{member?.bio?.column2}}</p>
+      </li>
+    </ng-container>
+  </div>
 
+  <!-- Display "Teammedlem" members -->
+  <div class="teammedlem">
+    <ng-container *ngFor="let member of team.members">
+      <li *ngIf="member.title === 'Teammedlem'">
+        <a [routerLink]="['/team', team.id, 'member', member.name]">
+          <h3>{{ member.name }}</h3>
+          <img [src]="member.photoUrl" alt="{{member.name}}'s photo" />
+        </a>
+        <p>{{ member.title }}</p>
+        <p>{{member?.bio?.column1}}</p>
+        <p>{{member?.bio?.column2}}</p>
+      </li>
+    </ng-container>
+  </div>
+</div>
