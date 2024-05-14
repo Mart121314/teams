@@ -1,4 +1,4 @@
-import { CUSTOM_ELEMENTS_SCHEMA, Component, OnInit } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA, Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { RouterOutlet, RouterModule, ActivatedRoute } from '@angular/router';
 import { CommonModule, NgIf, NgFor } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -30,6 +30,8 @@ import { Subscription } from 'rxjs';
 })
 export class AppComponent implements OnInit {
   
+  showSuggestions: boolean = true;
+
   searchTerm: string = " ";
   branches: any[] | undefined;
   suggestions: string[] = [];
@@ -43,7 +45,8 @@ export class AppComponent implements OnInit {
     private router: Router,
     public branchService: BranchService,
     public teamService: TeamService,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private cdr: ChangeDetectorRef
   ) {
     
   }
@@ -51,8 +54,9 @@ export class AppComponent implements OnInit {
   title = 'teams';
 ngOnInit(): void {
   this.route.params.subscribe(params => {
-    this.selectedTeam = params['teamId'];
-    this.selectedMember = params['memberName'];
+  this.selectedTeam = params['teamId'];
+  this.selectedMember = params['memberName'];
+
   
   });
 }
@@ -61,62 +65,26 @@ ngOnDestroy(){
 }
 updateComponent(teamId: string, memberName: string){
   this.router.navigate(['/team', teamId, 'member', memberName]);
+  this.suggestions = [];
 }
-onEnter(event: KeyboardEvent) {
-  event.preventDefault(); // Prevent the default action
-
-  console.log('teams:', this.teamService['teams']);
-  this.suggestions = this.teamService['teams']
-    .flatMap(team => team.members)
-    .map(member => member.name)
-    .filter(name => {
-      const match = name.toLowerCase().trim().startsWith(this.searchTerm.toLowerCase().trim());
-      console.log('checking name:', name, 'match:', match);
-      return match;
-    });
-  console.log('suggestions:', this.suggestions);
-
-  if (this.suggestions.length > 0) {
-    this.selectedMember = this.suggestions[0];
-    const foundTeam = this.teamService['teams'].find(team => team.members.some(member => member.name === this.selectedMember));
-    if (foundTeam) {
-      this.selectedTeam = foundTeam.id;
-    } else {
-      console.log('Team not found')
-      this.selectedTeam = undefined;
-    }
-  } else {
-    this.selectedTeam = undefined;
-    this.selectedMember = undefined;
-  }
-
-  // Clear the search term
-  this.searchTerm = '';
-}
-
 
 
 search($event: Event){
-  console.log('search triggered');
-  console.log('selectedTeam:', this.selectedTeam);
-  console.log('selectedMember:', this.selectedMember);
-
-  if(this.selectedTeam && this.selectedMember){
-    console.log('navigating to team member');
+  event?.preventDefault();
+  if(this.selectedTeam || this.selectedMember){
     this.router.navigate(['/team', this.selectedTeam, 'member', this.selectedMember])
       .then(success => {
-        console.log('Navigation success:', success);
-        // Reset the selected team and member after navigation
-        this.selectedTeam = undefined;
-        this.selectedMember = undefined;
+        this.searchTerm = '';
+        this.selectedTeam = false;
+        this.selectedMember = false;
+        location.reload();
       })
       .catch(error => console.log('Navigation error:', error));
-    $event.preventDefault();
+   
   } else {
-    // Handle the case when selectedTeam or selectedMember are undefined
+
     console.log('Invalid team or member');
-    // Navigate to a default route or show an error message to the user
-    // this.router.navigate(['/']);
+
   }
 }
 
@@ -124,48 +92,50 @@ search($event: Event){
 onSearchInput(event: Event): void {
   this.searchTerm = (event.target as HTMLInputElement).value.trim();
   this.updateSuggestions();
-
+  this.cdr.detectChanges();
 }
 
 updateSuggestions(): void {
-  const team = this.team.find(t => t.members.some(m => m.name === this.searchTerm));
-  const member = team?.members.find(m => m.name === this.searchTerm);
-
-  if (team || member) {
-    // If the team and member were found, set the selected team and member.
-    this.selectedTeam = team?.id;
-    this.selectedMember = member?.name;
-    this.router.navigate(['/Team', this.selectedTeam, 'member', this.selectedMember]);
-  } else {
-    // If the team or member were not found, clear the selected team and member.
-    this.selectedTeam = undefined;
-    this.selectedMember = undefined;
-  }
-  
-
-  console.log('teams:', this.teamService['teams']);
+  this.selectedTeam = undefined;
+  this.selectedMember = undefined;
   this.suggestions = this.teamService['teams']
-  .flatMap((team: Team) => team.members)
-  .map((member: Member) => member.name)
-  .filter((name: any) => {
-    const match = name.toLowerCase().trim().startsWith(this.searchTerm.toLowerCase().trim());
-    return match;
-  });
+
+    .flatMap((team: Team) => team.members)
+    .map((member: Member) => member.name)
+    .filter((name: string) => {
+      if(!this.searchTerm){
+        return true;
+      }
+
+      const match = name.toLowerCase().trim().startsWith(this.searchTerm.toLowerCase().trim());
+      return match;
+    });
 
   if (this.suggestions.length > 0) {
     this.selectedMember = this.suggestions[0];
-    if (this.teamService && this.teamService['teams']) {
-      const foundTeam = this.teamService['teams'].find((team: Team) => team && team.members && team.members.some(member => member && member.name === this.selectedMember));
-      if (foundTeam && foundTeam.id) {
-        this.selectedTeam = foundTeam.id;
-      } else {
-        this.selectedTeam = undefined;
-      }
+    const foundTeam = this.teamService['teams'].find((team: Team) => team && team.members && team.members.some(member => member && member.name === this.selectedMember));
+    if (foundTeam && foundTeam.id) {
+      this.selectedTeam = foundTeam.id;
     }
-  } else {
-    this.selectedTeam = undefined;
-    this.selectedMember = undefined;
   }
+}
+
+onEnter(event: KeyboardEvent) {
+  event.preventDefault(); 
+  this.updateSuggestions();
+  this.searchTerm = '';
+
+}
+
+selectSuggestion(suggestion: any){
+  this.searchTerm = suggestion;
+  this.updateSuggestions();
+  this.showSuggestions = false;
+  const foundTeam = this.teamService['teams'].find((team: Team) => team && team.members && team.members.some(member => member && member.name === suggestion));
+  if (foundTeam && foundTeam.id) {
+    this.router.navigate(['/team', foundTeam.id, 'member', suggestion]); // Navigate to the new URL
+  }
+  console.log(suggestion)
 }
 
 onActivate(event: any) {

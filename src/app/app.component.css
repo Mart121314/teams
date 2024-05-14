@@ -1,6 +1,12 @@
 /* Style the navigation bar */
+body {
+  background-color: #781616; /* This is a warm red brown color */
+}
+
+
 .navbar {
     list-style-type: none;
+    display: flex;
     margin: 0;
     padding: 0;
     overflow: hidden;
@@ -36,7 +42,48 @@
     overflow-y: auto;
     padding: 8px;
     position: absolute;
-    width: 100%;
+    width: flex;
     background-color: white;
     z-index: 1;
+
   }
+  .suggestions div {
+    padding: 8px;
+    cursor: pointer; 
+    transition: background-color 0.2s ease; 
+  }
+  
+  .suggestions div:hover {
+    background-color: #f2f2f2;
+  }
+  
+  .suggestions div:active {
+    background-color: #ddd; 
+  }
+  
+  .suggestions div:focus {
+    outline: none; 
+    background-color: #ddd; 
+  }
+
+  .suggestions::-webkit-scrollbar {
+    width: 10px;
+  }
+  
+  .suggestions::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+  
+  .suggestions::-webkit-scrollbar-thumb {
+    background: #888;
+  }
+  
+  .suggestions::-webkit-scrollbar-thumb:hover {
+    background: #555;
+  }
+
+  form {
+    position: relative; 
+    z-index: 2;
+}
+  

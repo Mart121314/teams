@@ -1,0 +1,42 @@
+img {
+    max-width: 50%;
+    height: 200px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+}
+
+video {
+    max-width: 100%;
+    height: auto;
+    position: relative;
+    object-fit: cover;
+    z-index: 0;
+}
+
+form {
+    position: relative; 
+    z-index: 2;
+}
+
+.app-component {
+    position: relative;
+    z-index: 10; /* Ensure this is higher than the z-index of the image */
+}
+
+.nav {
+    position: relative;
+    z-index: 10;
+}
+
+.suggestions {
+    position: relative;
+    z-index: 4;
+}
+
+.search-bar {
+    position: relative;
+    z-index: 2; /* Ensure this is higher than the z-index of the image */
+}

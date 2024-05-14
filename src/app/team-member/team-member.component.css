@@ -62,6 +62,16 @@ li img {
     flex-wrap: wrap;
     list-style-type: none;
   }
+  .team-eier img {
+    width: 130px;
+    height: auto;
+    transition: transform 0.3 ease, border 0.3 ease;
+  }
+  .team-eier img:hover {
+    transform: scale(1);
+    border: 2px solid #333;
+  }
+
   .teammedlem {
     display: flex;
     flex-direction: row;
@@ -81,4 +91,5 @@ li img {
     transform: scale(1.1);
     border: 2px solid #333;
   }
+
 
